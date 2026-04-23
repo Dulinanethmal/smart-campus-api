@@ -1,6 +1,6 @@
-# 🏫 Smart Campus Resource Management API
+# Smart Campus Resource Management API
 
-## 📌 Overview
+## Overview
 
 This project is a RESTful API developed using **JAX-RS (Jersey)** and deployed on **Apache Tomcat**.
 
@@ -45,34 +45,24 @@ All data is stored in memory using Java collections.
 
 ### 2. Clone Repository
 
-```bash id="n4nslx"
 git clone https://github.com/Dulinanethmal/smart-campus-api.git
 cd smart-campus-api
-```
 
 ---
 
 ### 3. Build Project
 
-```bash id="ywx0lf"
 mvn clean package
-```
 
 ---
 
 ### 4. Deploy
 
 Copy:
-
-```id="rwzkzb"
 target/smart-campus-api.war
-```
 
 into:
-
-```id="p2mkc8"
 <TOMCAT_HOME>/webapps/
-```
 
 Start Tomcat.
 
@@ -80,17 +70,13 @@ Start Tomcat.
 
 ### 5. Test API
 
-```bash id="votc7v"
 curl http://localhost:8080/smart-campus-api/api/v1
-```
 
 ---
 
 ## 🌐 Base URL
 
-```id="dxxg0d"
 http://localhost:8080/smart-campus-api/api/v1
-```
 
 ---
 
@@ -133,45 +119,25 @@ http://localhost:8080/smart-campus-api/api/v1
 
 ## 🧪 Sample cURL Commands
 
-```bash id="sbg5rp"
 BASE_URL="http://localhost:8080/smart-campus-api/api/v1"
-```
 
 Create room:
-
-```bash id="oxkz5w"
-curl -X POST "$BASE_URL/rooms" \
--H "Content-Type: application/json" \
--d '{"id":"ROOM-A1","name":"Engineering Lab","capacity":40}'
-```
+curl -X POST "$BASE_URL/rooms" -H "Content-Type: application/json" -d '{"id":"ROOM-A1","name":"Engineering Lab","capacity":40}'
 
 Get rooms:
-
-```bash id="5nf3ru"
 curl "$BASE_URL/rooms"
-```
 
 Create sensor:
-
-```bash id="z5k63v"
-curl -X POST "$BASE_URL/sensors" \
--H "Content-Type: application/json" \
--d '{"id":"TEMP-A1","type":"Temperature","status":"ACTIVE","currentValue":23.5,"roomId":"ROOM-A1"}'
-```
+curl -X POST "$BASE_URL/sensors" -H "Content-Type: application/json" -d '{"id":"TEMP-A1","type":"Temperature","status":"ACTIVE","currentValue":23.5,"roomId":"ROOM-A1"}'
 
 Add reading:
-
-```bash id="nb5y7c"
-curl -X POST "$BASE_URL/sensors/TEMP-A1/readings" \
--H "Content-Type: application/json" \
--d '{"value":26.5}'
-```
+curl -X POST "$BASE_URL/sensors/TEMP-A1/readings" -H "Content-Type: application/json" -d '{"value":26.5}'
 
 ---
 
 # 🧠 Conceptual Answers
 
----
+ 
 
 ## Part 1 – Service Architecture & Setup
 
@@ -240,6 +206,8 @@ Stack traces display internal details that include file locations, system archit
 ### Q10: Why Use JAX-RS Filters for Logging Instead of Manual Logger Calls
 
 Logging is a cross cutting concern therefore it should not be included in each resource method. Because of JAX-RS filters you can make logging work at the global level for every request and response. Logging through JAX-RS filters provides request and response coverage across the whole system and proves consistent eliminates redundancy and maintains resource classes simple. A method on each API endpoint does not require manual logging because filter handles automatic request logging.
+
+  
 
 ---
 
